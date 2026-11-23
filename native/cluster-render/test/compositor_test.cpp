@@ -3190,8 +3190,10 @@ static void animation_keys_within_budget()
        !gw->shown.animations[h].replacing && gw->shown.animations[h].a.uniform == "u_fade" && made_sets > sets);
 }
 
-/* Draw modes and instances: a part's index count checked by its mode, its
- * vertices times its instances bounded, both given to the renderer. */
+/* Draw modes and instances: a part's index count checked by its mode,
+ * instances only where the cluster is said to draw them, the indices drawn
+ * bounded by part, layer and target, mode and instances given to the
+ * renderer. */
 static void draw_modes()
 {
     Rig r;
